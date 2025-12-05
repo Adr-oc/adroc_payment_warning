@@ -13,10 +13,12 @@
                 <field name="is_immediate_payment" invisible="1"/>
                 <div class="alert alert-warning text-center mb-0" role="alert"
                      invisible="not is_immediate_payment">
-                    <strong>
+                    <h2>
                         <i class="fa fa-exclamation-triangle me-1"/>
-                        Pago Inmediato - Este cliente no tiene línea de crédito
-                    </strong>
+                        <strong>
+                            Pago Inmediato - Este cliente no tiene línea de crédito
+                        </strong>
+                    </h2>
                 </div>
             </xpath>
 
