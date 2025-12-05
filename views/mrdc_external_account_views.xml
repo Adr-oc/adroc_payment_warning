@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Heredar vista form de mrdc.external_account para agregar banner -->
+    <record id="view_mrdc_external_account_form_payment_warning" model="ir.ui.view">
+        <field name="name">mrdc.external_account.form.payment.warning</field>
+        <field name="model">mrdc.external_account</field>
+        <field name="inherit_id" ref="mrdc_shipment_base.view_mrdc_external_account_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Agregar banner antes de sheet -->
+            <xpath expr="//sheet" position="before">
+                <field name="is_immediate_payment" invisible="1"/>
+                <div class="alert alert-warning text-center mb-0" role="alert"
+                     invisible="not is_immediate_payment">
+                    <strong>
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Pago Inmediato - Este cliente no tiene línea de crédito
+                    </strong>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
