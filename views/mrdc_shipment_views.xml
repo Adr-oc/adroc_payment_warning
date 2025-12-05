@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Heredar vista form de mrdc.shipment para agregar banner -->
-    <record id="view_mrdc_shipment_form_payment_warning" model="ir.ui.view">
-        <field name="name">mrdc.shipment.form.payment.warning</field>
+    <!-- Heredar vista form de mrdc_shipment_importer_exporter -->
+    <record id="view_mrdc_shipment_form_payment_warning_importer_exporter" model="ir.ui.view">
+        <field name="name">mrdc.shipment.form.payment.warning.importer_exporter</field>
         <field name="model">mrdc.shipment</field>
         <field name="inherit_id" ref="mrdc_shipment_importer_exporter.view_mrdc_shipment_form"/>
         <field name="arch" type="xml">
-
-            <!-- Agregar banner antes de sheet -->
             <xpath expr="//sheet" position="before">
                 <field name="is_immediate_payment" invisible="1"/>
                 <div class="alert alert-warning text-center mb-0" role="alert"
@@ -19,7 +17,101 @@
                     </strong>
                 </div>
             </xpath>
+        </field>
+    </record>
 
+    <!-- Heredar vista form de mrdc_shipment_carrier -->
+    <record id="view_mrdc_shipment_form_payment_warning_carrier" model="ir.ui.view">
+        <field name="name">mrdc.shipment.form.payment.warning.carrier</field>
+        <field name="model">mrdc.shipment</field>
+        <field name="inherit_id" ref="mrdc_shipment_carrier.view_mrdc_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="is_immediate_payment" invisible="1"/>
+                <div class="alert alert-warning text-center mb-0" role="alert"
+                     invisible="not is_immediate_payment">
+                    <strong>
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Pago Inmediato - Este cliente no tiene línea de crédito
+                    </strong>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Heredar vista form de mrdc_shipment_customs_agency -->
+    <record id="view_mrdc_shipment_form_payment_warning_customs_agency" model="ir.ui.view">
+        <field name="name">mrdc.shipment.form.payment.warning.customs_agency</field>
+        <field name="model">mrdc.shipment</field>
+        <field name="inherit_id" ref="mrdc_shipment_customs_agency.view_mrdc_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="is_immediate_payment" invisible="1"/>
+                <div class="alert alert-warning text-center mb-0" role="alert"
+                     invisible="not is_immediate_payment">
+                    <strong>
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Pago Inmediato - Este cliente no tiene línea de crédito
+                    </strong>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Heredar vista form de mrdc_shipment_customs_broker_person -->
+    <record id="view_mrdc_shipment_form_payment_warning_customs_broker_person" model="ir.ui.view">
+        <field name="name">mrdc.shipment.form.payment.warning.customs_broker_person</field>
+        <field name="model">mrdc.shipment</field>
+        <field name="inherit_id" ref="mrdc_shipment_customs_broker_person.view_mrdc_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="is_immediate_payment" invisible="1"/>
+                <div class="alert alert-warning text-center mb-0" role="alert"
+                     invisible="not is_immediate_payment">
+                    <strong>
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Pago Inmediato - Este cliente no tiene línea de crédito
+                    </strong>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Heredar vista form de mrdc_shipment_freight_agency -->
+    <record id="view_mrdc_shipment_form_payment_warning_freight_agency" model="ir.ui.view">
+        <field name="name">mrdc.shipment.form.payment.warning.freight_agency</field>
+        <field name="model">mrdc.shipment</field>
+        <field name="inherit_id" ref="mrdc_shipment_freight_agency.view_mrdc_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="is_immediate_payment" invisible="1"/>
+                <div class="alert alert-warning text-center mb-0" role="alert"
+                     invisible="not is_immediate_payment">
+                    <strong>
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Pago Inmediato - Este cliente no tiene línea de crédito
+                    </strong>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Heredar vista form de mrdc_shipment_good_carrier -->
+    <record id="view_mrdc_shipment_form_payment_warning_good_carrier" model="ir.ui.view">
+        <field name="name">mrdc.shipment.form.payment.warning.good_carrier</field>
+        <field name="model">mrdc.shipment</field>
+        <field name="inherit_id" ref="mrdc_shipment_good_carrier.view_mrdc_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="is_immediate_payment" invisible="1"/>
+                <div class="alert alert-warning text-center mb-0" role="alert"
+                     invisible="not is_immediate_payment">
+                    <strong>
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Pago Inmediato - Este cliente no tiene línea de crédito
+                    </strong>
+                </div>
+            </xpath>
         </field>
     </record>
 

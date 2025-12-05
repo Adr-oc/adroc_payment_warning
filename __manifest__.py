@@ -17,7 +17,13 @@
     'depends': [
         'account',
         'mrdc_shipment_base',
+        # Módulos de shipment con vistas form
         'mrdc_shipment_importer_exporter',
+        'mrdc_shipment_carrier',
+        'mrdc_shipment_customs_agency',
+        'mrdc_shipment_customs_broker_person',
+        'mrdc_shipment_freight_agency',
+        'mrdc_shipment_good_carrier',
     ],
     'data': [
         'views/mrdc_shipment_views.xml',
